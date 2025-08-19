@@ -1,12 +1,12 @@
-# ingress.yaml (in the project root)
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: streaming-app-ingress
+  # Note the new name
+  name: streaming-app-main-ingress
   annotations:
+    # We only need the WebSocket annotations here
     nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
     nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
-    # nginx.ingress.kubernetes.io/rewrite-target: /$2
 spec:
   rules:
   - http:
@@ -16,13 +16,6 @@ spec:
         backend:
           service:
             name: react-app-service
-            port:
-              number: 80
-      - path: /overlay
-        pathType: Prefix
-        backend:
-          service:
-            name: vue-overlay-service
             port:
               number: 80
       - path: /api

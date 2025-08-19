@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  # A unique name for this ingress
+  name: streaming-app-overlay-ingress
+  annotations:
+    # This annotation now ONLY applies to the path in this file
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+spec:
+  rules:
+  - http:
+      paths:
+      - path: /overlay(/|$)(.*)
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: vue-overlay-service
+            port:
+              number: 80
