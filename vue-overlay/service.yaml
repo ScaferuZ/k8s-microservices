@@ -1,0 +1,12 @@
+# vue-overlay/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: vue-overlay-service
+spec:
+  selector:
+    app: vue-overlay # Connects this Service to the Deployment's pods
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80

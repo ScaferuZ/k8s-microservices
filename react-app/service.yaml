@@ -1,0 +1,12 @@
+# react-app/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: react-app-service
+spec:
+  selector:
+    app: react-app # Connects this Service to the Deployment's pods
+  ports:
+    - protocol: TCP
+      port: 80 # The port this service is available on inside the cluster
+      targetPort: 80 # Forward traffic to the container's port 80

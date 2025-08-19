@@ -1,0 +1,12 @@
+# dotnet-api/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: dotnet-api-service
+spec:
+  selector:
+    app: dotnet-api # Connects this Service to the Deployment's pods
+  ports:
+    - protocol: TCP
+      port: 80 # Expose on a standard HTTP port internally
+      targetPort: 8080 # Forward to the container's port 8080

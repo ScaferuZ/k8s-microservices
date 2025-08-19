@@ -1,0 +1,21 @@
+# websocket-service/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: websocket-service-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: websocket-service
+  template:
+    metadata:
+      labels:
+        app: websocket-service
+    spec:
+      containers:
+      - name: websocket-service
+        image: websocket-service:latest # The image you built
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8080 # The port your Node.js WS server runs on
